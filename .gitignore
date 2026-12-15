@@ -1,1 +1,14 @@
-# Add language-specific generated files here.
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local demonstration material
+.private/
