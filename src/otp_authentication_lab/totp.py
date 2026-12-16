@@ -34,6 +34,7 @@ def _time(timestamp: int | float) -> datetime:
     if timestamp < 0 or (isinstance(timestamp, float) and not math.isfinite(timestamp)):
         raise ValueError("Timestamp must be a nonnegative Unix timestamp")
     try:
+        # Floor before conversion so rounding cannot advance the TOTP window.
         return datetime.fromtimestamp(math.floor(timestamp), tz=timezone.utc)
     except (OverflowError, OSError, ValueError) as error:
         raise ValueError("Timestamp is out of range") from error

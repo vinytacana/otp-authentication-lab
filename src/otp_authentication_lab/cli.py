@@ -77,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             secret = _read_secret()
             try:
+                # Abort before getpass falls back to potentially visible input.
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", getpass.GetPassWarning)
                     code = getpass.getpass("Enter the six-digit code: ")
